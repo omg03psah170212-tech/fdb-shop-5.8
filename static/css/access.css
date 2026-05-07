@@ -1,0 +1,79 @@
+    /*indexmain（トップページメインエリアの設定）*/
+    .accessflex {
+        display: flex;
+        justify-content: center;
+        margin: 30px;
+        gap: 60px;
+
+    }
+
+    .accessborder {
+        width: 400px;
+        height: 300px;
+        margin: 0px 0px 0px 0px;
+    }
+
+    .access_p {
+        text-align: left;
+        margin: 0px 0px 0px 0px;
+
+    }
+
+    .accessborder {
+        border: 2px solid #000000;
+        padding: 10px;
+    }
+
+    /* access.css に追加 */
+    .accessflex {
+        /* 見出しとコンテンツの間隔を100px空ける */
+        margin-top: 100px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .accessborder iframe {
+        width: 100%;
+        /* 画面（親要素）に合わせて伸び縮みする */
+        height: auto;
+        /* 高さを自動調整 */
+        aspect-ratio: 4 / 3;
+        /* 4:3などの比率を保つ（便利です） */
+        max-width: 380px;
+        /* 元のサイズ（枠より少し小さいくらい）で止める */
+        border: none;
+        /* iframeの標準枠を消す */
+    }
+
+    /* --- レスポンシブ用 --- */
+    @media (max-width: 767px) {
+        .accessflex {
+            margin-top: 50px;
+            /* スマホでは余白を少し詰める */
+            flex-direction: column;
+            /* 縦並びにする */
+            align-items: center;
+            /* 中央寄せ */
+            gap: 30px;
+            /* 項目間のスキマを狭める */
+            padding: 0 15px;
+        }
+
+        .accessborder {
+            width: 100%;
+            /* 画面幅いっぱいに広げる */
+            max-width: 400px;
+            /* 元のサイズ以上には大きくしない */
+            height: auto;
+            /* 高さを内容に合わせる */
+            min-height: auto;
+        }
+
+        .access_p {
+            font-size: 0.9rem;
+            /* 文字を少し小さくして収まりを良くする */
+        }
+    }

@@ -1,0 +1,53 @@
+
+body {
+    background-color: #F8F4E1; /* 生成り色 */
+    text-align: center;
+    padding-top: 8%;           /* カート画面より少し上に配置 */
+    color: #203644;
+
+}
+/* 全体を包む白い箱（これでおしゃれ度爆上がり！） */
+.cart-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(32, 54, 68, 0.08); /* 優しい影 */
+}
+
+h1, h2 {
+    color: #203644;
+    font-size: 20px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #c5a059; /* 見出しの下にゴールドの線✨ */
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* 商品情報やお客様情報のテキスト */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+/* 🎯 「注文確定」ボタン（赤くて丸いオシャレボタン） */
+button[type="submit"] {
+    background-color: #a02422; /* 赤 */
+    color: #ffffff;
+    border: none;
+    padding: 14px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;       /* 丸っこいカプセル型 */
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(160, 36, 34, 0.2);
+    transition: all 0.3s;
+}
+
+/* ボタンを触ったときの色 */
+button[type="submit"]:hover {
+    background-color: #2d4032; /* 深緑🌿 */
+}

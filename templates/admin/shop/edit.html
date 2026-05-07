@@ -1,0 +1,58 @@
+{% extends "admin/base.html" %}
+
+{% block header %}<h1>商品編集画面</h1>{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('views_admin_items.item_edit', id=item.id) }}" enctype="multipart/form-data">
+    <table class="item-form-table">
+        <tr>
+            <th><label for="item_name">商品名</label></th>
+            <td><input type="text" name="item_name" id="item_name" value="{{ item.item_name }}"></td>
+        </tr>
+        <tr>
+            <th><label for="item_desc">商品説明</label></th>
+            <td><textarea name="item_desc" id="item_desc" required>{{ item.desc }}</textarea></td>
+        </tr>
+        <tr>
+            <th><label for="price">価格</label></th>
+            <td><input type="number" name="price" id="price" value="{{ item.price }}"></td>
+        </tr>
+        <tr>
+        <tr>
+            <th><label for="stock">在庫</label></th>
+            <td><input type="number" name="stock" id="stock" value="{{ item.stock }}"></td>
+        </tr>
+        <tr>
+            <th><label for="item_image">画像</label></th>
+            <td>
+                <img src="{{ url_for('static', filename=item.img_path) }}" id="preview" width="100">
+                <br>
+                <input type="file" name="item_image" id="image_input" accept="image/*" onchange="previewImage(this);">
+            </td>
+        </tr>
+    </table>
+    <div class="save-button"><button type="submit" class="check-button">更新</button></div>
+</form>
+<script>
+    function previewImage(obj) {
+        const fileReader = new FileReader();
+        fileReader.onload = (function () {
+            // 読み込んだ画像データを <img> タグの src にセットする
+            document.getElementById('preview').src = fileReader.result;
+        });
+        // ファイルが選択されていれば読み込む
+        if (obj.files.length > 0) {
+            fileReader.readAsDataURL(obj.files[0]);
+        }
+    }
+</script>
+{% endblock %}
+{% block footer %}
+<ul class="footer-link">
+    <li>
+        <a href="{{ url_for('views_admin_items.item_list') }}" class="list">商品一覧に戻る</a>
+    </li>
+    <li>
+        <a href="{{ url_for('views_admin_auth.admin_top') }}" class="admin_top">管理画面トップへ</a>
+    </li>
+</ul>
+{% endblock %}

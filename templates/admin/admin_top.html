@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+
+{% block header %}
+<h1>マスタ管理画面</h1>
+{% endblock %}
+
+{% block content %}
+<ul class="category">
+    <li><a href="{{ url_for('views_admin_items.item_list') }}">通販商品管理画面</a></li>
+    <li><a href="{{ url_for('views_admin_info.info_list') }}">お知らせ管理画面</a></li>
+</ul>
+{% endblock %}
+
+
+{% block footer %}
+
+<div class="footer-link">
+    <a href="{{ url_for('views_admin_auth.master') }}">ログアウト</a>
+</div>
+
+{% endblock %}
