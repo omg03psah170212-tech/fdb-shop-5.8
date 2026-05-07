@@ -1,0 +1,27 @@
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/online_result.css') }}">
+
+{% endblock %}
+
+<div class="online-app-content">
+  <div class="cart-container">
+    <h1>最終確認</h1>
+
+    <h2>カート内容</h2>
+    {% for item in cart_items %}
+    <p>商品名: {{ item.item_name }} / 個数: {{ quantity }}</p>
+    {% endfor %}
+
+    <h2>お客様情報</h2>
+    <p>{{ customer.name }}</p>
+    <p>{{ customer.zip }}</p>
+    <p>{{ customer.address }}</p>
+    <p>{{ customer.tel }}</p>
+    <p>{{ customer.mail }}</p>
+
+    <form action="{{ url_for('online_app.complete') }}" method="POST">
+      <button type="submit">注文確定</button>
+    </form>
+
+  </div>
+</div>

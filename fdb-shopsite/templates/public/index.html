@@ -1,0 +1,149 @@
+{% extends "public/base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block title %}TOP{% endblock %}
+
+{% block content %}
+<!-- メインビジュアル：隙間なく配置 -->
+<section class="hero-section">
+    <div class="hero-container">
+        <div class="image src1" style="background-image: url('{{ url_for('static', filename='img/shop-logo.png') }}');">
+        </div>
+        <div class="image src2"
+            style="background-image: url('{{ url_for('static', filename='img/mugibatake.png') }}');"></div>
+        <div class="image src3"
+            style="background-image: url('{{ url_for('static', filename='img/shop1-exterior.png') }}');"></div>
+        <div class="image src4"
+            style="background-image: url('{{ url_for('static', filename='img/shop1-Interior.png') }}');"></div>
+        <div class="image src5"
+            style="background-image: url('{{ url_for('static', filename='img/shop1_top-amao-sando.png') }}');"></div>
+    </div>
+</section>
+
+<!-- 看板商品 (MENU) -->
+<section class="section">
+    <div class="section-title-wrapper">
+        <div class="title-decoration-left"></div>
+        <h1 class="section-title_eng">MENU</h1>
+        <div class="title-decoration-right"></div>
+    </div>
+    <small class="section-subtitle">看板商品</small>
+
+    <div class="indexsectionflex">
+        <div class="concept-main-img">
+            <img src="{{ url_for('static', filename='img/syokupan.png') }}" alt="フルール・ド・ブレ">
+        </div>
+        <div class="indexsection_p">
+            <div class="product-detail">
+
+                <h2 class="product-name"> <img src="/static/img/small_logo.png" alt="" class="komugi-icon-big">
+                    フルール・ド・ブレ（麦の花）</h2>
+                <p>福岡県うきは市の土と、職人の手。最高傑作を、食卓へ。<br>
+                    地元の実りを、そのまま真っ白な食パンに。</p>
+                <div class="more-btn-wrapper">
+                    <a href="{{ url_for('views_site.public_concept') }}" class="more-btn">もっと詳しく</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 人気商品 -->
+<article class="section popular-section">
+    <h2 class="sub-title-jp">人気商品</h2>
+    <div class="indexarticleflex">
+        <div class="item">
+            <img src="{{ url_for('static', filename='img/mentai.png') }}" alt="明太フランス">
+            <p>明太フランス</p>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='img/amao-navy.png') }}" alt="あまおうサンド">
+            <p>あまおうサンド</p>
+        </div>
+        <div class="item">
+            <img src="{{ url_for('static', filename='img/meronpan.png') }}" alt="メロンパン">
+            <p>メロンパン</p>
+        </div>
+    </div>
+    <div class="more-btn-wrapper">
+        <a href="{{ url_for('views_site.public_menu') }}" class="more-btn">商品一覧を見る</a>
+    </div>
+</article>
+
+<!-- 通販案内 (ONLINE) -->
+<section class="section">
+    <div class="section-title-wrapper">
+        <div class="title-decoration-left"></div>
+        <h1 class="section-title_eng">ONLINE</h1>
+        <div class="title-decoration-right"></div>
+    </div>
+    <small class="section-subtitle">通販案内</small>
+
+    <div class="indexsectionflex reverse">
+        <div class="concept-main-img">
+            <img src="{{ url_for('static', filename='img/pankago.png') }}" alt="通販セット">
+        </div>
+        <div class="indexsection_p">
+            <div class="product-detail">
+
+                <h2 class="product-name">
+                    <img src="/static/img/small_logo.png" alt="" class="komugi-icon-big">
+                    ロスパン詰め合わせセット
+                </h2>
+                <p>フルール・ド・ブレの商品をお買い得に。<br>
+                    当店自慢の商品を手軽かつ食べたい時に<br>お召し上がりいただけます。</p>
+                <div class="more-btn-wrapper">
+                    <a href="{{ url_for('views_site.public_online') }}" class="more-btn">オンラインショップ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ニュース (NEWS) -->
+<section class="section last-section">
+    <div class="section-title-wrapper">
+        <div class="title-decoration-left"></div>
+        <h1 class="section-title_eng">NEWS</h1>
+        <div class="title-decoration-right"></div>
+    </div>
+    <small class="section-subtitle">ニュース</small>
+
+    <div class="newsborder">
+        <ul class="news-list">
+            <li>
+                <a href="{{ url_for('views_site.public_info') }}">
+                    <time datetime="2026-04-03">2026.04.03</time>
+                    <span class="news-category">お知らせ</span>
+                    <span class="news-title">長期休暇にともなう臨時休業のお知らせ</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('views_site.public_info') }}">
+                    <time datetime="2025-10-30">2025.10.30</time>
+                    <span class="news-category">お知らせ</span>
+                    <span class="news-title">公式オンラインショップ開設のお知らせ</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url_for('views_site.public_info') }}">
+                    <time datetime="2025-08-03">2025.08.03</time>
+                    <span class="news-category">新商品</span>
+                    <span class="news-title">季節限定『いちじくのサンド』発売開始</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="more-btn-wrapper">
+        <a href="{{ url_for('views_site.public_info') }}" class="more-btn">もっと見る</a>
+    </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/style.js') }}"></script>
+{% endblock %}

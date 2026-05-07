@@ -1,0 +1,82 @@
+
+body {
+    background-color: #F8F4E1;
+    text-align: center;
+    padding-top: 13%;
+    color: #203644;
+}
+
+/* 「確認画面へ」ボタン*/
+button[type="submit"] {
+    background-color: #a02422; 
+    color: #ffffff;            
+    border: none;              /* ボタン黒枠線を消す */
+    padding: 10px 20px;       
+    cursor: pointer;           /* マウスを乗せたときに指マークにする */
+}
+
+/* 4. 入力欄（氏名、郵便番号、住所など）のデザイン */
+input[type="text"],
+input[type="email"] {
+    width: 100%;                
+    max-width: 400px;           /* 広がりすぎないようにストッパー */
+    padding: 10px;              
+    margin-bottom: 15px;        /* 入力欄と入力欄にすき間 */
+    border: 1px solid #203644;  /* 枠線をイビー */
+    border-radius: 6px;         
+    background-color: #ffffff;  
+    color: #203644;             /
+    box-sizing: border-box;     /* 横幅の計算をキレイに整える */
+}
+
+/*全体を白い四角い箱 */
+.cart-container {
+    max-width: 600px;           
+    margin: 0 auto;             
+    background-color: #ffffff;  
+    padding: 35px;              
+    border-radius: 12px;        
+    box-shadow: 0 4px 20px rgba(32, 54, 68, 0.08); /* 
+}
+
+h1, h2 {
+    color: #203644;             /* メインカラー */
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    position: relative;
+}
+
+/* 数量の「＋」「－」ボタン */
+form button[name="action"] {
+    background-color: #bda67b; /* 落ち着いたゴールド */
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    margin-right: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* 「確認画面へ」送信ボタン（アクセントカラーの赤！） */
+button[type="submit"] {
+    display: block;
+    width: 100%;               
+    background-color: #a02422; 
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 30px;       
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(160, 36, 34, 0.2); /* 赤いオシャレな影 */
+    transition: all 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #2d4032; /* 触ると深緑🌿 */
+}

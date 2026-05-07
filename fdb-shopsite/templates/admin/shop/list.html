@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+
+{% block header %}<h1>商品一覧</h1>{% endblock %}
+{% block content %}
+<table class="items-table">
+    <tr>
+        <th>ID</th>
+        <th>商品名</th>
+        <th>商品説明</th>
+        <th>価格</th>
+        <th>在庫</th>
+        <th>画像</th>
+        <th></th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.desc }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.stock }}</td>
+        <td>
+            {% if item.img_path %}
+            <img src="{{ url_for('static', filename=item.img_path) }}" width="50">
+            {% else %}
+            <span>画像無し</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('views_admin_items.item_edit', id=item.id) }}" class="edit">編集</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+{% block footer %}
+<ul class="footer-link">
+    <li>
+        <a href="{{ url_for('views_admin_items.item_create') }}" class="check">新規登録画面へ</a>
+    </li>
+    <li>
+        <a href="{{ url_for('views_admin_auth.admin_top') }}" class="admin_top">管理画面トップへ</a>
+    </li>
+</ul>
+{% endblock %}

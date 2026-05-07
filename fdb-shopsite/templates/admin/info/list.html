@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+
+{% block header %}<h1>お知らせ一覧</h1>{% endblock %}
+{% block content %}
+<table class="info-table">
+    <tr>
+        <th>ID</th>
+        <th>投稿日</th>
+        <th>掲載期限</th>
+        <th>タイトル</th>
+        <th>本文</th>
+        <th>画像</th>
+        <th></th>
+    </tr>
+    {% for info in infos %}
+    <tr>
+        <td>{{ info.id }}</td>
+        <td>{{ info.date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ info.deadline | default('未設定', true) }}</td>
+        <td>{{ info.title }}</td>
+        <td>{{ info.content }}</td>
+        <td>
+            {% if info.img_path %}
+            <div class="info-image">
+                <img src="{{ url_for('static', filename=info.img_path) }}" alt="お知らせ画像" width="50">
+            </div>
+            {% else %}
+            <span>※画像無し</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{{ url_for('views_admin_info.info_edit', id=info.id) }}" class="edit">編集</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+{% block footer %}
+<ul class="footer-link">
+    <li>
+        <a href="{{ url_for('views_admin_info.info_create') }}" class="check">新規登録画面へ</a>
+    </li>
+    <li>
+        <a href="{{ url_for('views_admin_auth.admin_top') }}" class="admin_top">管理画面トップへ</a>
+    </li>
+</ul>
+{% endblock %}

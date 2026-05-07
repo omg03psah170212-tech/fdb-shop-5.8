@@ -1,0 +1,60 @@
+{% extends "public/base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}
+
+{% block title %}CONTACT{% endblock %}
+
+{% block page_title %}CONTACT{% endblock %}
+
+{% block content %}
+<section class="section contact-section">
+    <div class="contact-container">
+
+        <!-- エラーメッセージ -->
+        <div style="color: red;">
+            {% if form.errors %}
+            <ul>
+                === エラーメッセージ ===
+                {% for k, v in form.errors.items() %}
+                <li>{{k}}:{{v}}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+
+        <form method="POST" action="{{ url_for('contact_mail.public_contact') }}">
+
+            <!-- 名前 -->
+            <div class="form-item">
+                <label class="form-label">{{ form.name.label }}</label>
+                {{ form.name(id="name", placeholder="(例) 平尾 太郎") }}
+            </div>
+
+            <!-- メール -->
+            <div class="form-item">
+                <label class="form-label">{{ form.email.label }}</label>
+                {{ form.email(id="email", placeholder="XXXX@example.com") }}
+            </div>
+
+            <!-- お問い合わせ種別 -->
+            <div class="form-item">
+                <span class="form-label">{{ form.subject.label }}</span>
+                <div class="radio-group">{{ form.subject() }}</div>
+            </div>
+
+            <!-- 内容 -->
+            <div class="form-item">
+                <label class="form-label">{{ form.detail.label }}</label>
+                {{ form.detail(id="message", placeholder="テキスト入力") }}
+            </div>
+
+            <!-- ボタン -->
+            <div class="form-btn-area">{{ form.submit(class="btn-red") }}</div>
+
+        </form>
+        {% endblock %}
+        {% block extra_js %}
+        <script src="{{ url_for('static', filename='js/style.js') }}"></script>
+        {% endblock %}

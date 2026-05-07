@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Zen+Maru+Gothic:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        main {
+            padding-top: 100px;
+            /* ヘッダーの高さに合わせる */
+        }
+    </style>
+
+    {# ページごとに個別のCSSを追加する場合はこちらへ #}
+    {% block extra_css %}{% endblock %}
+
+    {# 各ページで個別のタイトルを設定 #}
+    <title>{% block title %}ページごとのタイトル{% endblock %} | Fleur de Blé</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <a href="{{ url_for('views_site.public_index') }}">
+                    <img src="{{ url_for('static', filename='img/shop-logo.png') }}" alt="Fleur de Blé">
+                </a>
+            </div>
+            <nav class="gnav">
+                <ul>
+                    {# url_for('関数名') でリンクを貼る。route設定に合わせて調整 #}
+                    <li><a href="{{ url_for('views_site.public_index') }}">TOP</a></li>
+                    <li><a href="{{ url_for('views_site.public_concept') }}">CONCEPT</a></li>
+                    <li><a href="{{ url_for('views_site.public_menu') }}">MENU</a></li>
+                    <li><a href="{{ url_for('views_site.public_online') }}">ONLINE</a></li>
+                    <li><a href="{{ url_for('views_site.public_access') }}">ACCESS</a></li>
+                    <li><a href="{{ url_for('contact_mail.public_contact') }}">CONTACT</a></li>
+                    <li><a href="{{ url_for('views_site.public_info') }}">INFO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    {# ******ページごとの大見出しとサブ見出しがあればサブ見出しも入れる****** #}
+    <main class="main-content">
+        {% if self.page_title() %}
+        <div class="section-title-wrapper">
+            <div class="title-decoration-left"></div>
+            <h1 class="section-title_eng">
+                {% block page_title %}{% endblock %}
+            </h1>
+            <div class="title-decoration-right"></div>
+        </div>
+        {% endif %}
+
+        {% if self.page_subtitle() %}
+        <small class="section-subtitle">
+            {% block page_subtitle %}{% endblock %}
+        </small>
+        {% endif %}
+
+        {# ******各ページのメインコンテンツはこちら****** #}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="shop-info">住所：福岡県福岡市中央区平尾○-○-○　<br class="sp-only"> <!-- スマホのみ改行 -->電話番号：092-000-0000　<br
+                    class="sp-only"> <!-- スマホのみ改行 -->営業時間：7:00〜17:00 不定休</p>
+            <p class="copyright">©2024 Fleur de Blé. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    {# JavaScriptを追加する場合はこちらへ #}
+    {% block extra_js %}
+    <script src="{{ url_for('static', filename='js/style.js') }}"></script>
+    {% endblock %}
+</body>
+</body>
+
+</html>

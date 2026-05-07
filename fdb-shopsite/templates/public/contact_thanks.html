@@ -1,0 +1,36 @@
+{% extends "public/base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+{% endblock %}
+
+{% block title %}送信完了{% endblock %}
+
+{% block content %}
+<main class="main-content">
+    <section class="section contact-section">
+        <div class="section-title-wrapper">
+            <div class="title-decoration-left"></div>
+            <h2 class="section-title_eng">THANK YOU</h2>
+            <div class="title-decoration-right"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="confirm-card">
+                <p>
+                    お問い合わせを受け付けました。
+                </p>
+                <p>
+                    お問い合わせいただき、誠にありがとうございます。<br>
+                    内容を確認の上、担当者より折り返しご連絡させていただきます。<br>
+                    今しばらくお待ちくださいませ。
+                </p>
+            </div>
+
+            <div class="form-btn-area">
+                <a href="{{ url_for('views_site.public_index') }}" class="btn-red">TOPに戻る</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,586 @@
+/* =========================================
+   ベーススタイル
+   ========================================= */
+html,
+body {
+    overflow-x: hidden;
+    /* ★右側にはみ出たものを強制カット */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+html {
+    /* 画像にある通り、コンテンツ幅1200pxを基準にする設定 */
+    box-sizing: border-box;
+    font-size: 16px;
+    /* 基準となるフォントサイズ */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    min-width: 320px;
+    /* 一般的なスマホの最小幅 */
+    overflow-x: hidden;
+    /* はみ出た分は表示しない */
+    margin-top: 60px;
+    padding: 0;
+    /* 画像の背景色: クリーム色 */
+    background-color: #f8f4e1;
+    /* 本文のフォント */
+    font-family: 'Montserrat', sans-serif;
+    font-family: 'Noto Sans JP', 'Noto Sans Japanese', sans-serif;
+    /* ベースの文字色 */
+    color: #203644;
+    /* 文字色は少しグレーがかった黒 */
+    line-height: 1.8;
+    /* 行間を広めに */
+    -webkit-font-smoothing: antialiased;
+}
+
+small {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    /* これで線と文字の「中心」が上下で揃う */
+    justify-content: center;
+    gap: 15px;
+    font-size: 12px;
+    color: #203644;
+    margin-top: -10px;
+    /* 上のタイトルに近づけたい場合はマイナスの数値を調整 */
+    margin-bottom: 60px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+/* 文字の左右に本物の線を引く設定 */
+.section-subtitle::before,
+.section-subtitle::after {
+    content: "";
+    width: 20px;
+    /* 線の長さ */
+    height: 1px;
+    /* 線の太さ */
+    background-color: #8D6E63;
+    /* 線の色 */
+}
+
+.section-subtitle {
+    display: flex;
+    align-items: center;
+    /* これで線と文字の「中心」が上下で揃う */
+    justify-content: center;
+    gap: 15px;
+    font-size: 1rem;
+    color: #203644;
+    margin-top: -10px;
+    /* 上のタイトルに近づけたい場合はマイナスの数値を調整 */
+    margin-bottom: 60px;
+}
+
+/* =========================================
+   共通クラス
+   ========================================= */
+/* コンテンツの横幅を1200pxに固定し、中央寄せ、左右余白40px */
+.header-inner,
+.main-content,
+.footer-inner {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* セクションの見出し */
+.section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.section-title-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    /* 小麦デコレーションとの間隔 */
+}
+
+/* 画像にある小麦のデコレーション */
+.title-decoration-left,
+.title-decoration-right {
+    width: 60px;
+    height: 0;
+    background-color: transparent;
+    /* 小麦色 */
+    position: relative;
+}
+
+/* 小麦の穂のアイコン */
+.title-decoration-left::before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 130px;
+    height: 130px;
+    background-image: url(/static/img/komugi_left.png);
+    background-size: contain;
+    /* 枠内に画像を収める設定 */
+    background-repeat: no-repeat;
+    /* 繰り返しを禁止 */
+    background-position: center;
+    /* 中央に配置 */
+    /* 3. 上下の位置を調整 */
+    /* topを「50%」にして「transform」で半分戻すと、文字の中央にピッタリ合う */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.title-decoration-right::after {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 130px;
+    height: 130px;
+    background-image: url(/static/img/komugi_right.png);
+    background-size: contain;
+    /* 枠内に画像を収める設定 */
+    background-repeat: no-repeat;
+    /* 繰り返しを禁止 */
+    background-position: center;
+    /* 中央に配置 */
+    /* 3. 上下の位置を調整 */
+    /* topを「50%」にして「transform」で半分戻すと、文字の中央にピッタリ合う */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.title-decoration-left::before {
+    right: 0;
+}
+
+.title-decoration-right::after {
+    left: 0;
+}
+
+.section-title_eng {
+    /* h1の設定 */
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-family: 'Playfair Display', serif;
+
+    /* 英語は少しモダンなサンセリフ */
+    font-size: 3em;
+    /* 大見出し 48px相当 */
+    font-weight: 500;
+    margin: 0;
+    text-align: center;
+    color: #a02422;
+}
+
+h2 {
+    font-size: 1.50rem;
+    /* 28px相当 */
+    color: #a02422;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-family: 'Playfair Display', serif;
+
+}
+
+h3 {
+    font-size: 16px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-family: 'Playfair Display', serif;
+
+    color: #a02422;
+}
+
+/* 段落のフォントサイズを18pxに設定 */
+p {
+    font-size: 18px;
+    color: #203644;
+    margin-bottom: 0px;
+}
+
+/* 小麦アイコン */
+.komugi-icon-big {
+    width: 50px;
+    height: auto;
+    margin-right: 8px;
+    vertical-align: -20px;
+}
+
+.komugi-icon-small {
+    width: 30px;
+    height: auto;
+    margin-right: 8px;
+    vertical-align: -10px;
+}
+
+/* =========================================
+   ヘッダー
+   ========================================= */
+.header {
+    /* 画像のヘッダー背景色: 濃い紺色 */
+    background-color: #2C3E50;
+    color: #c5a059;
+    height: 100px;
+    display: flex;
+    align-items: center;
+
+    position: fixed;
+    /* 画面に対して固定 */
+    top: 0;
+    /* 一番上に配置 */
+    left: 0;
+    /* 左端に配置 */
+    width: 100%;
+    /* 横幅いっぱい */
+    z-index: 1000;
+    /* 他のコンテンツより上に表示させる */
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 20px;
+    /* インナー要素がヘッダーの高さを目一杯使うように */
+    height: 100%;
+}
+
+.logo {
+    margin: 0;
+    padding-right: 100px;
+    /* h1の余計な余白を消す */
+}
+
+.logo img {
+    height: 100px;
+    /* ロゴの大きさを調整 */
+    width: auto;
+    /* 追加：横幅を画像の縦横比に合わせて自動調整 */
+    display: block;
+    /* 追加：画像の下に意図しない隙間ができるのを防ぐ */
+}
+
+.gnav {
+    margin-right: 10px;
+    /* レスポンシブ用の追加 */
+    flex-grow: 1;
+    /* JSで動かすので、PCでのバーは隠す */
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gnav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    /* ナビ項目の間隔 */
+}
+
+.gnav a {
+    text-decoration: none;
+    color: inherit;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    /* 18px相当 */
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+}
+
+.gnav a:hover {
+    color: #F39C12;
+    /* ホバー時の色（オレンジ） */
+}
+
+main {
+    padding-top: 100px;
+    /* 他のページはヘッダー分だけしっかり下げる */
+}
+
+/* =========================================
+   フッター
+   ========================================= */
+.footer {
+    /* 画像のフッター背景色: 濃い紺色 */
+    background-color: #2C3E50;
+    padding-top: 30px;
+    padding-bottom: 20px;
+    font-size: 0.875rem;
+    /* 14px相当 */
+    text-align: center;
+}
+
+/* 追加：フッター内のpタグの色をリセット */
+.footer p {
+    color: #c5a059;
+    font-family: 'Playfair Display', serif;
+}
+
+.shop-info {
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+.copyright {
+    margin: 0;
+    font-size: 0.75rem;
+    /* 12px相当 */
+    opacity: 0.7;
+}
+
+/* 赤いボタンのスタイル */
+.more-btn-wrapper {
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 80px;
+}
+
+.more-btn {
+    background-color: #a02422;
+    /* お店のメインカラー */
+    color: #fff;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.more-btn:hover {
+    opacity: 0.8;
+}
+
+/* =========================================
+   スクロールアニメーション用スタイル
+   ========================================= */
+.scroll-fade-up-right {
+    opacity: 0;
+    /* 何pxずらすか */
+    transform: translateX(100px);
+    /* 何秒かけるか  */
+    transition: opacity 1.5s ease, transform 0.8s ease;
+}
+
+.scroll-fade-up-left {
+    opacity: 0;
+    /* 何pxずらすか */
+    transform: translateX(-100px);
+    /* 何秒かけるか  */
+    transition: opacity 1.5s ease, transform 0.8s ease;
+}
+
+/* 下からフワッと表示 */
+.scroll-fade-in-bottom {
+    opacity: 0;
+    transform: translateY(100px);
+    /* 下にずらしておく */
+    transition: opacity 1.5s ease, transform 0.8s ease;
+}
+
+.scroll-fade-up-right.is-active,
+.scroll-fade-up-left.is-active,
+.scroll-fade-in-bottom.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   画像の切り替えアニメーション
+   ========================================= */
+#concept-image {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1;
+    cursor: pointer;
+    /* クリックできることがわかるようにカーソルを変更 */
+}
+
+/* 一時的に透明にするクラス */
+#concept-image.fade-out {
+    opacity: 0;
+}
+
+/* =========================================
+   文字下の線が動くアニメーション
+   ========================================= */
+
+.product-detail {
+    flex: 1;
+    /* 残りのスペースをテキストエリアに */
+}
+
+.product-name {
+    border-bottom: none;
+    position: relative;
+    /* 下線 */
+    padding-bottom: 10px;
+    margin-bottom: 50px;
+}
+
+/* 引く前の線（透明かつ長さ0） */
+.product-name::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    /* 最初は長さ0 */
+    height: 1px;
+    background-color: #D7CCC8;
+    transition: width 5.0s cubic-bezier(0.25, 1, 0.5, 1);
+    /* 何秒かけて右へ伸びるか */
+}
+
+/* クラスが付与されたら線を引く */
+.product-name.is-line-active::after {
+    width: 100%;
+    /* 長さ100%まで引かれる */
+}
+
+
+
+
+
+/* --- レスポンシブ：スマホ用 --- */
+/* PCでは改行タグを非表示にする */
+.sp-only {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* 1200px固定にしていた要素をすべて100%にする */
+    .header-inner,
+    .main-content,
+    .main-content-concept,
+    .contact-container,
+    .footer-inner {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        /* パディングを含めて100%に収める */
+    }
+
+    /* --- ヘッダーの高さ調整 --- */
+    .header {
+        height: 70px;
+        /* PCの100pxから縮小 */
+    }
+
+    .header-inner {
+        padding-left: 15px;
+        padding-right: 15px;
+        overflow: hidden;
+        /* メニューのはみ出しを制御 */
+    }
+
+    .logo {
+        padding-right: 15px;
+        /* 余白を詰める */
+        flex-shrink: 0;
+        /* ロゴが潰れないように */
+    }
+
+    .logo img {
+        height: 50px;
+        /* ロゴを小さく */
+    }
+
+    .gnav {
+        margin-right: 0;
+        flex-grow: 1;
+        overflow-x: auto;
+        /* 横スクロール有効 */
+        white-space: nowrap;
+        /* 改行禁止 */
+        -webkit-overflow-scrolling: touch;
+        /* スムーズスクロール */
+        overflow-x: hidden;
+        /* PCではバーを隠してJS制御 */
+    }
+
+    /* スクロールバーを隠す設定 */
+    .gnav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gnav ul {
+        gap: 20px;
+        /* 項目間の距離 */
+        padding: 0 10px;
+    }
+
+    .gnav a {
+        font-size: 0.95rem;
+        /* 文字サイズ調整 */
+        padding: 10px 0;
+    }
+
+    main {
+        padding-top: 70px;
+        /* ヘッダーの高さに合わせる */
+    }
+
+    /* --- メインコンテンツの余白調整 --- */
+    main {
+        padding-top: 70px;
+        /* ヘッダーの高さに合わせる */
+    }
+
+    .header-inner {
+        padding: 0 10px;
+    }
+
+    .logo img {
+        height: 40px;
+        /* ロゴをスマホサイズに */
+    }
+
+    /* スマホの時だけフッターを改行を有効にする */
+    .sp-only {
+        display: block;
+        content: "";
+        /* スペースを確保 */
+        margin-top: 5px;
+        /* 行間を少し空けるとおしゃれです */
+    }
+
+    .footer-inner {
+        padding: 30px 15px;
+        /* フッターの上下余白を調整 */
+        text-align: center;
+        /* 中央寄せにするときれいです */
+    }
+
+    .shop-info {
+        font-size: 0.85rem;
+        /* 文字サイズを少し小さくして収まりを良くする */
+        line-height: 1.8;
+        /* 行間を広げて読みやすくする */
+    }
+
+}
